@@ -83,7 +83,7 @@ class DEScene(Scene):
     
     def caption_box(self, text, anchor, direction, scale=0.7, buff=0.4, **kw):
 
-        """Box a mobject and write a caption adjacent to it """
+        """Box a mobject and write a caption adjacent to it."""
 
         box = answer_box(anchor)
         label = word_label(text, anchor, direction, buff=buff, scale=scale)
@@ -148,7 +148,7 @@ class DEScene(Scene):
         self.add(solid)
         return solid, parts
     
-    def write_substitute(self, build, sources, buff=ORIGIN, color=None, write_time=1, **kw):
+    def substitute_write(self, build, sources, buff=ORIGIN, color=None, write_time=1, **kw):
 
         """
         Write an equation with empty (phantom) slots, then fly copies of
