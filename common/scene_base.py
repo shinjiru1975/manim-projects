@@ -201,3 +201,44 @@ class DEScene(Scene):
         solid = MathTex(*parts).move_to(center)
         self.add(solid)
         return solid, parts
+    
+    def substitute_box(self, old, build, sources, color=None, **kw):
+
+        """
+        Fly copies of `sources` into slots of a new equation.
+        old     : solid equation currently on screen
+        build   : fn(slot_contents) -> equation; MUST build fresh pieces each call
+        sources : mobjects whose values fly in (repeat one for several slots)
+        Returns the new solid equation -- always continue from the return value.
+        """
+
+        kw = {**RT, **kw}
+        center  = old.get_center().copy()
+        ghosts  = [phantom(s) for s in sources]
+        new_ph  = MathTex(*build(ghosts)).move_to(center)
+        targets = [g.get_center().copy() for g in ghosts]
+        fliers  = [s.copy() for s in sources]
+        box = answer_box(new_ph)
+
+        moves = [
+            f.animate.move_to(t).set_color(color) if color is not None
+            else f.animate.move_to(t)
+            for f, t in zip(fliers, targets)
+        ]
+        
+        self.play(
+            TransformInStages.replacement_transform(old, new_ph, **kw),
+            LaggedStart(
+                *moves,
+                Write(box, **kw),
+                lag_ratio=0.7
+            )
+        )
+
+        self.remove(new_ph, *fliers)
+
+        parts = build(fliers)                       # the real pieces, kept for the next stage
+        solid = MathTex(*parts).move_to(center)
+        self.add(solid)
+        self.last_box = box  
+        return solid, parts
