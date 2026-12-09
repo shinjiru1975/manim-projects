@@ -45,7 +45,7 @@ class DEScene(Scene):
         return new
 
     # ---- the 'arrow -> boxed answer' ending ------------------------------
-    def reveal_answer(self, old, kept, ans, sp, **kw):
+    def reveal_answer(self, old, kept, ans, **kw):
 
         """
         old  : equation on screen          (e.g. the integrated line `e`)
@@ -57,9 +57,8 @@ class DEScene(Scene):
         """
 
         kw = {**RT, **kw}
-        arrow = MathTex(sp, r"\rightarrow", sp)
+        arrow = MathTex(r"\ ", r"\rightarrow", r"\ ")
         ans_ph, arrow_ph = phantom(ans), phantom(arrow)
-
         new = MathTex(kept, arrow_ph, ans_ph).move_to(old)
         ans.move_to(ans_ph)
         arrow.move_to(arrow_ph)
