@@ -96,6 +96,66 @@ class Example2Scene2(DEScene):
                 ans_copy[0:4], ln1, ans_copy[5], slot[0]
             ],
             [j[2]], 
-        ) 
+        )
+        k_box = self.last_box  
 
         self.caption("particular solution", k, DOWN)
+
+        # ---------  New initial conditions: change only these three  ---------
+        x_new = "5"
+        y_new = "1"
+        C_new = r"24+\ln(2)"
+
+        # ---------  AnimL: x = 1, y = 0  ->  x = 5, y = 1  ---------
+        payb_con_new, wan_con_new, C_new = MathTex(
+            "5", "1", r"24+\ln(2)"
+        )
+
+        payb_con_new.set_color(X_COLOR)
+        wan_con_new.set_color(Y_COLOR)
+        C_new.set_color(CONST_COLOR)
+
+        conds_new = MathTex(
+            sp, semi, sp, 
+            x_con, eq1_con, payb_con_new, 
+            comma, sp, 
+            y_con, eq2_con, wan_con_new
+        ).move_to(conds)
+
+        g_new = MathTex(
+            ans,
+            conds_new
+        ).move_to(g)
+
+        self.morph(g, g_new)
+
+        # # ---------  AnimM: update the rows below  ---------
+        i_new = MathTex(
+            Term(payb_con_new, tu, paren=i[0].paren), 
+            eq,
+            Parentheses(wan_con_new, paren=i[2].paren),  mn, 
+            Function(ln1.function, [Parentheses(wan_con_new, paren=i[4].input[0].paren), p, wan],  paren=ln1.paren), 
+            g[0][5], C
+        ).move_to(i)
+
+        j_new = MathTex(
+            C, eq, C_new
+        ).move_to(j); eq.restore_y()
+
+        k_new = MathTex(
+            ans_copy[0:4], ln1, ans_copy[5], C_new
+        ).move_to(k)
+        k_box_new = answer_box(k_new)
+
+        self.play(
+            FadeOut(cancel),
+            TransformInStages.replacement_transform(i, i_new),
+            TransformInStages.replacement_transform(j, j_new),
+            TransformInStages.replacement_transform(k, k_new),
+            ReplacementTransform(k_box, k_box_new),
+            **RT
+        )
+
+        self.clear_all()
+
+        self.wait()
