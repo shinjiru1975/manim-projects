@@ -80,6 +80,22 @@ class DEScene(Scene):
         label = word_label(text, anchor, direction, buff=buff, scale=scale)
         self.play(DrawBorderThenFill(label), **{**RT, **kw})
         return label
+    
+    def caption_box(self, text, anchor, direction, scale=0.7, buff=0.4, **kw):
+
+        """Box a mobject and write a caption adjacent to it """
+
+        box = answer_box(anchor)
+        label = word_label(text, anchor, direction, buff=buff, scale=scale)
+
+        self.play(
+            LaggedStart(
+                Write(box, **{**RT, **kw}),
+                DrawBorderThenFill(label, **{**RT, **kw}),
+                lag_ratio=0.5
+            )
+        )
+        return label
 
     # ---- housekeeping ------------------------------------------------------
     def clear_all(self, **kw):
