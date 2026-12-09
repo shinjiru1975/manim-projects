@@ -73,11 +73,11 @@ class DEScene(Scene):
         ))
         return new, ans, box
 
-    def caption(self, text, under, scale=0.7, buff=0.4, **kw):
+    def caption(self, text, anchor, direction, scale=0.7, buff=0.4, **kw):
 
         """Write a word label (e.g. 'general solution') under a mobject."""
 
-        label = word_label(text, under, buff=buff, scale=scale)
+        label = word_label(text, anchor, direction, buff=buff, scale=scale)
         self.play(DrawBorderThenFill(label), **{**RT, **kw})
         return label
 
