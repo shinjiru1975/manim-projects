@@ -32,8 +32,8 @@ def symbols_conditions():
 
 def symbols_introduction():
 
-    x, y, m, n, p, eq, z, f, g, dy, dx, sp, com = MathTex(
-        "x", "y", "M", "N", "+", "=", "0", "f", "g", "dy", "dx", r"\ ", ","
+    x, y, m, n, p, eq, z, f, g, dy, dx, sp, com, integ = MathTex(
+        "x", "y", "M", "N", "+", "=", "0", "f", "g", "dy", "dx", r"\ ", ",", "\int"
     )
 
     x.set_color(X_COLOR)
@@ -42,4 +42,4 @@ def symbols_introduction():
     y.set_color(Y_COLOR)
     dy.set_color(Y_COLOR)
 
-    return x, y, m, n, p, eq, z, f, g, dy, dx, sp, com
+    return x, y, m, n, p, eq, z, f, g, dy, dx, sp, com, integ
