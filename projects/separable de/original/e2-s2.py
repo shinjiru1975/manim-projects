@@ -282,17 +282,6 @@ class Scene2Attempt4(Scene):
         self.add(h1)
 
         # ---------  AnimI  ---------
-        def dump(m, name="", depth=0, max_depth=3):
-            pad = "  " * depth
-            keys = sorted(vars(m).keys())
-            track = {k: getattr(m, k) for k in keys
-                    if any(s in k.lower() for s in ("track", "id", "key", "tag"))}
-            print(f"{pad}{name} <{type(m).__name__}> obj_id={id(m)} "
-                f"center={m.get_center().round(3)} track={track}")
-            if depth < max_depth:
-                for i, sm in enumerate(m.submobjects):
-                    dump(sm, f"[{i}]", depth + 1, max_depth)
-
         z_con_ph = phantom(z_con)
         y_sub1 = Parentheses(z_con_ph)
         y_sub2 = Parentheses(z_con_ph)
@@ -305,12 +294,6 @@ class Scene2Attempt4(Scene):
         z_con_target2 = y_sub2.input.get_center().copy()
         z_con_copy1 = z_con.copy()
         z_con_copy2 = z_con.copy()
-
-        print("===== MANUAL OLD (h1) =====")
-        dump(h1, "h1")
-        print("===== MANUAL NEW (i) =====")
-        dump(i, "i")
-        print("same x_sub in both?", h1[0] is i[0])
 
         self.play(
             TransformInStages.replacement_transform(h1, i, **rt),
