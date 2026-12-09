@@ -152,8 +152,16 @@ class Example1Scene2(DEScene):
 
         self.play(
             LaggedStart(
-                TransformInStages.replacement_transform(g, [h[0][1], h[2][1]], run_time=1.5),
-                AnimationGroup(Write(l_int1[0]), Write(r_int1[0]), run_time=1.5),
+                TransformInStages.replacement_transform(
+                    g, 
+                    [h[0][1], h[2][1]], 
+                    run_time=1.5
+                ),
+                AnimationGroup(
+                    Write(l_int1[0]), 
+                    Write(r_int1[0]), 
+                    run_time=1.5
+                ),
                 lag_ratio=0.5,
             )
         )
@@ -167,9 +175,9 @@ class Example1Scene2(DEScene):
             "C", Term(x, tu), "-", wan
         )
 
-        i, ans, box = self.reveal_answer(h, [l_int1, eq, r_int1], ans, sp)
+        i, ans, box = self.reveal_answer(h, [l_int1, eq, r_int1], ans)
 
-        self.caption("general solution", ans, scale=0.7)
+        self.caption("general solution", ans, DOWN, scale=0.7)
 
         self.clear_all()
 
