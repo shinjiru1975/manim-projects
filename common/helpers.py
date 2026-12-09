@@ -49,6 +49,6 @@ def pin_top(mob, shift=TOP_SHIFT):
     return mob.to_edge(UP).shift(shift)
 
 
-def word_label(text, under, buff=0.4, scale=0.7):
+def word_label(text, anchor, direction, buff=0.4, scale=0.7):
     """Small italic-ish caption such as 'general solution' under `under`."""
-    return Text(text, font=LABEL_FONT).next_to(under, DOWN, buff=buff).scale(scale)
+    return Text(text, font=LABEL_FONT).next_to(anchor, direction, buff=buff).scale(scale)
