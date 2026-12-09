@@ -7,8 +7,10 @@ class Example2Scene2(DEScene):
     def construct(self):
         
         x, y1, y2, yp, wan, tu, z, p, mn, eq, dy, dx, sp, C, integ = symbols_main()
-        x_con, eq1_con, wan_con, comma, y_con, eq2_con, z_con, semi = symbols_introduction()
+        x_con, eq1_con, wan_con, comma, y_con, eq2_con, z_con, semi = symbols_conditions()
 
+        x.set_color(X_COLOR)
+        y2.set_color(Y_COLOR)
         C.set_color(CONST_COLOR)
         
         ln1 = Function(r"\ln", [y2, p, wan])
@@ -68,16 +70,16 @@ class Example2Scene2(DEScene):
         )
 
         # ---------  AnimJ:solve for C  ---------
+        cancel = cancel_slash(i[2:5])
+
         self.play(  
-            Create(cancel_slash(i[2:5])),
+            Create(cancel),
             **RT,
         )
 
-        wan_con_copy = wan_con.copy()
-
         j = MathTex(
-            ans[6], ans[1], wan_con
-        ).next_to(i, DOWN, buff=0.4)
+            ans[6], eq, wan_con
+        ).next_to(i, DOWN, buff=0.4); eq.save_y()
 
         j[2].set_color(CONST_COLOR)
 
@@ -88,27 +90,12 @@ class Example2Scene2(DEScene):
 
         self.play(TransformFromCopy(ans, ans_copy2), **RT)
 
-        wan_con_ph = phantom(wan_con)
-        C_sub = MathTex(wan_con_ph)
+        k, k_parts = self.substitute_box(
+            ans_copy2,
+            lambda slot: [
+                ans_copy[0:4], ln1, ans_copy[5], slot[0]
+            ],
+            [j[2]], 
+        ) 
 
-        k = MathTex(
-            ans[0:6], C_sub
-        ).move_to(ans_copy2)
-
-        wan_con_target = C_sub.get_center().copy()
-        wan_con_copy = wan_con.copy()
-
-        box = answer_box(k)
-
-        self.play(
-            TransformInStages.replacement_transform(ans_copy2, k, **RT),
-            LaggedStart(
-                wan_con_copy.animate.move_to(wan_con_target),
-                Write(box, **RT),
-                lag_ratio=0.7,
-            ),
-        )
-
-        self.caption("particular solution", k)
-
-        self.wait()
+        self.caption("particular solution", k, DOWN)
